@@ -1,0 +1,1 @@
+Barranquilla MOPAC is an independent derivative of MOPAC (Apache License 2.0), not affiliated with or endorsed by MolSSI or Virginia Tech. [Repository](https://github.com/juvenalyosa/mopac_gpu) · [Releases](https://github.com/juvenalyosa/mopac_gpu/releases)
