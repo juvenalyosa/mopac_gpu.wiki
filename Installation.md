@@ -21,7 +21,7 @@ cmake --build build --target mopac --parallel
 This builds `build/mopac` and the library `build/libmopac.so` (used by QM/MM). `CUDA_ARCHS=native` compiles for the
 GPU of this machine; use `all` or a list such as `70;80;90` when the binary runs elsewhere.
 
-To use a released version: `git checkout v1.2-gpu` (or the newest tag on the [releases page](https://github.com/juvenalyosa/mopac_gpu/releases)) before configuring.
+To use a released version: `git checkout v1.2.1-gpu` (or the newest tag on the [releases page](https://github.com/juvenalyosa/mopac_gpu/releases)) before configuring.
 
 ## CPU-only build
 

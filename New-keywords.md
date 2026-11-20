@@ -1,4 +1,4 @@
-Keywords that Barranquilla MOPAC adds to MOPAC 23.1.2, and existing keywords whose behaviour it changes, described in the manner of the [MOPAC manual](https://openmopac.net/Manual/index.html), which covers every other keyword. All of them work in the CPU build as well as in the GPU build. The descriptions follow the source code of release v1.2-gpu (commit `323b6076`).
+Keywords that Barranquilla MOPAC adds to MOPAC 23.1.2, and existing keywords whose behaviour it changes, described in the manner of the [MOPAC manual](https://openmopac.net/Manual/index.html), which covers every other keyword. All of them work in the CPU build as well as in the GPU build. The descriptions follow the source code of release v1.2.1-gpu (commit `7a46bebf`).
 
 | Keyword | Description |
 |---|---|
