@@ -26,10 +26,10 @@ python3 scripts/qmmm/run_qmmm_md.py 1UAO_opt.pdb --libmopac build/libmopac.so \
 <!-- fig 53 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex53-dark.png">
-  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex53.png" alt="The QM region (thick, orange carbons), and the total energy of the NVE check: 200 NVT and 400 NVE steps with MOPAC and OpenMM on the CPU." width="760">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex53.png" alt="The QM region (thick, orange carbons), and the total energy of the whole system (3 992 atoms) in the NVE check: 200 NVT and 400 NVE steps with MOPAC and OpenMM on the CPU, default --tolerance 0.01" width="760">
 </picture>
 
-<sub>The QM region (thick, orange carbons), and the total energy of the NVE check: 200 NVT and 400 NVE steps with MOPAC and OpenMM on the CPU.</sub>
+<sub>The QM region (thick, orange carbons), and the total energy of the whole system (3 992 atoms) in the NVE check: 200 NVT and 400 NVE steps with MOPAC and OpenMM on the CPU, default `--tolerance 0.01`. The driver reports a drift of 0.39 kJ/mol over the 400 steps and an rms deviation of 0.80 kJ/mol from a linear fit; `docs/QMMM_OPENMM.md` explains the sources and recommends 0.001 for NVE.</sub>
 <!-- /fig 53 -->
 
 ## 54. A whole peptide as the QM region, with an NVE check
@@ -45,10 +45,10 @@ python3 scripts/qmmm/run_qmmm_md.py 1UAO_opt.pdb --libmopac build/libmopac.so \
 <!-- fig 54 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex54-dark.png">
-  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex54.png" alt="Whole peptide as QM region: the NVE check after 100 NVT steps, at --tolerance 0.001, MOPAC and OpenMM on the CPU." width="760">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex54.png" alt="Whole peptide as QM region: total energy of the whole system (12 095 atoms) in the NVE check after 100 NVT steps, at --tolerance 0.001, MOPAC and OpenMM on the CPU" width="760">
 </picture>
 
-<sub>Whole peptide as QM region: the NVE check after 100 NVT steps, at `--tolerance 0.001`, MOPAC and OpenMM on the CPU.</sub>
+<sub>Whole peptide as QM region: total energy of the whole system (12 095 atoms) in the NVE check after 100 NVT steps, at `--tolerance 0.001`, MOPAC and OpenMM on the CPU. 200 steps are too few for a drift rate; the driver reports a change of 1.17 kJ/mol and an rms deviation of 1.48 kJ/mol from a linear fit.</sub>
 <!-- /fig 54 -->
 
 ## 55. An enzyme active site with protonation states and distances

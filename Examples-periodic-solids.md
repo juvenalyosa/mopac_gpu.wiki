@@ -219,10 +219,10 @@ Tv     0.000000 0     0.000000 0     7.134000 0
 <!-- fig 45 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex45-dark.png">
-  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex45.png" alt="Diamond, NVE from 300 K in a fixed cell, run with CYCLES=60 (6 fs): temperature and total energy." width="760">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex45.png" alt="Diamond, NVE from 300 K in a fixed cell, run with CYCLES=60 (6 fs): temperature, and potential, kinetic and total energy on one scale (the total stays within 0.022 kcal/mol)." width="760">
 </picture>
 
-<sub>Diamond, NVE from 300 K in a fixed cell, run with `CYCLES=60` (6 fs): temperature and total energy.</sub>
+<sub>Diamond, NVE from 300 K in a fixed cell, run with `CYCLES=60` (6 fs): temperature, and potential, kinetic and total energy on one scale (the total stays within 0.022 kcal/mol).</sub>
 <!-- /fig 45 -->
 
 ## 46. The SCF of MOPAC 23.1.2 for solids: SHIFT=80

@@ -106,8 +106,8 @@ python3 scripts/mozyme_md_workflow.py build/mopac 1CRN.pdb --work-dir crambin_md
 <!-- fig 14 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex14-dark.png">
-  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex14.png" alt="scripts/mozyme_md_workflow.py on chignolin with hydrogens added to its heavy atoms: 30 optimization cycles, then 60 NVT and 60 NVE points (shorter than the command above)." width="760">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex14.png" alt="scripts/mozyme_md_workflow.py on chignolin with hydrogens added to its heavy atoms: 30 optimization cycles, then 60 NVT and 60 NVE points (shorter than the command above)" width="760">
 </picture>
 
-<sub>`scripts/mozyme_md_workflow.py` on chignolin with hydrogens added to its heavy atoms: 30 optimization cycles, then 60 NVT and 60 NVE points (shorter than the command above).</sub>
+<sub>`scripts/mozyme_md_workflow.py` on chignolin with hydrogens added to its heavy atoms: 30 optimization cycles, then 60 NVT and 60 NVE points (shorter than the command above). In NVE the total energy stays within 0.012 kcal/mol while potential and kinetic energy exchange 36 kcal/mol (largest integration `ERROR` 0.010).</sub>
 <!-- /fig 14 -->

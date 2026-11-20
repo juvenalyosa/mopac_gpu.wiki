@@ -22,10 +22,10 @@ Chignolin, NVE at 300 K
 <!-- fig 26 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex26-dark.png">
-  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex26.png" alt="NVE from 300 K, 60 fs (the input asks for 100): potential and kinetic energy, and the total energy." width="760">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex26.png" alt="NVE from 300 K, 60 fs (the input asks for 100): potential, kinetic and total energy on one scale, and the total alone, magnified: it stays within 0.23 kcal/mol (single-step jumps) while potential and kinetic energy exchange 75 kcal/mol." width="760">
 </picture>
 
-<sub>NVE from 300 K, 60 fs (the input asks for 100): potential and kinetic energy, and the total energy.</sub>
+<sub>NVE from 300 K, 60 fs (the input asks for 100): potential, kinetic and total energy on one scale, and the total alone, magnified: it stays within 0.23 kcal/mol (single-step jumps) while potential and kinetic energy exchange 75 kcal/mol.</sub>
 <!-- /fig 26 -->
 
 ## 27. NVT dynamics: BUSSI thermostat
