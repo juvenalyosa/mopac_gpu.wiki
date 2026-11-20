@@ -22,11 +22,12 @@ short coupling first (`BUSSI=10`), then a longer one or NVE.
 **A solid needs thousands of SCF iterations (graphene).** Try `SMEAR=0.1` for a metal or small-gap cell, and check
 the result with a tight criterion. Some cells have more than one SCF solution; compare heats and HOMO–LUMO gaps.
 
-**`RESTART file '<input>.res' does not exist.`** The optimization used `TRUST`, which writes no restart file.
-Continue from the geometry at the end of its output ([example 23](Examples-geometry-optimization)).
+**`RESTART file '<input>.res' does not exist.`** The restart file must have the name of the input file and be in
+the same directory. Before commit `b46602aa` an optimization with `TRUST` wrote none; then continue from the geometry
+at the end of its output ([example 23](Examples-geometry-optimization)).
 
-**`MM_CHARGES` has no effect.** The keyword acts only with `MOZYME`. Check the line `QM/MM: n MM point charges` in
-the output: a header or comment line in the charge file ends the list.
+**`MM_CHARGES` has no effect, or `MM_CHARGES AND NO MOZYME`.** The keyword acts only with `MOZYME`. Check the line
+`QM/MM: n MM point charges` in the output: a header or comment line in the charge file ends the list.
 
 **PM7 gradients of a molecular crystal look wrong.** For a 192-atom urea cell the PM7 analytic gradient deviates from
 central differences by up to 4.4 kcal/(mol Å) (MOPAC 23.1.2: up to 7.3); PM6 and PM6-DH+ agree within 0.07. The cause

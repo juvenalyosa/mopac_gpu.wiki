@@ -5,7 +5,7 @@ Keywords that Barranquilla MOPAC adds to MOPAC 23.1.2, and existing keywords who
 | [`BUSSI`, `BUSSI=n.nn`](#bussi-bussinnn) | Bussi thermostat in a DRC calculation (constant temperature, NVT) |
 | [`EDIIS`](#ediis) | Damped start and adaptive level shift in the conventional SCF (experimental) |
 | [`HB-SMOOTH`](#hb-smooth) | Smooth form of the PM6-DH+ and PM7 hydrogen-bond correction |
-| [`HMTR`](#hmtr) | Prototype torsion pre-optimizer before BFGS (experimental, not recommended) |
+| [`HMTR`](#hmtr) | Search of dihedral angles before the BFGS optimizer (experimental) |
 | [`MM_CHARGES="file"`](#mm_chargesfile) | Embed a MOZYME calculation in point charges read from a file |
 | [`SEED=n`](#seedn) | Seed of the random numbers used by `TEMPERATURE` and `BUSSI` |
 | [`SMEAR`, `SMEAR=n.nn`](#smear-smearnnn) | Fermi–Dirac occupations with kT = n.nn eV (conventional SCF) |
@@ -67,7 +67,17 @@ See also `DISP` in the MOPAC manual. Examples: [geometry optimization](Examples-
 
 ## HMTR
 
-Experimental prototype; not recommended. `HMTR` adds a stochastic pre-stage to the BFGS optimizer: a population of 32 trial structures, for at most 50 generations, varies the coordinates selected as torsions before BFGS starts. It acts only when BFGS is used (`BFGS`, `DFP` or `FLEPO`, or a single variable); with the default L-BFGS or with `TRUST` it does nothing. Known defects: in Cartesian input (XYZ or PDB) it varies the z coordinates instead of torsions, and its angle wrapping assumes degrees, whereas MOPAC stores angles in radians. It is described here because MOPAC accepts the keyword.
+Experimental. `HMTR` (Hierarchical Memetic Trust-Region) searches the dihedral angles before the BFGS optimizer starts. A population of 32 sets of dihedral angles (one at the input values, the others changed at random by up to ±2.5°) moves for at most 50 generations by a particle-swarm update (inertia 0.7, cognitive and social weights 1.6, at most 20° per generation), and after each evaluation every member takes one step along the negative gradient in its dihedral angles (radius 3° to start, between 0.01° and 30°, kept when the energy falls). The best set found is the starting point of BFGS. All other coordinates stay at their input values.
+
+`HMTR` acts only when the BFGS optimizer is used (`BFGS`, `DFP` or `FLEPO`, or a single variable); with the default L-BFGS or with `TRUST` it does nothing. It varies only the dihedral angles of atoms given in internal coordinates that are flagged for optimization; with atoms in Cartesian coordinates (XYZ or PDB input) there are none, and the output says `HMTR: no dihedral angle to vary (atoms in Cartesian coordinates); skipped`. The members are evaluated one after the other, about 3 000 energy and gradient evaluations in all; on the GPU the swarm update runs on the device.
+
+Until commit `8221d864` `HMTR` did not work: every evaluation received a wrong geometry, and the job stopped with `TWO ATOMS ARE COINCIDENT` or did not end. Test after the fix: PM7 n-hexane in internal coordinates, started with the backbone dihedrals at 70°, −60° and 80° (+84.15 kcal/mol): after `HMTR` and one BFGS cycle the heat was −35.27 kcal/mol, against −8.95 kcal/mol after one BFGS cycle without it; the all-anti conformer is at −36.68 kcal/mol.
+
+```
+PM7 BFGS HMTR
+```
+
+followed by a geometry in internal coordinates. See also `BFGS` in the MOPAC manual.
 
 ## MM_CHARGES="file"
 
@@ -89,7 +99,7 @@ Check that number: reading stops at the first line that is not four numbers, so 
 
 Restrictions:
 
-- MOZYME only. Without `MOZYME` the keyword is accepted, but the charges are not read and have no effect.
+- MOZYME only. Without `MOZYME` the job stops with `MM_CHARGES AND NO MOZYME` (before commit `e13e5f99` the charges were silently unused).
 - No cut-off and no periodic images; translation vectors are not taken into account.
 - COSMO (`EPS=`) does not screen the charges: they act on the solute as in vacuum.
 - The charges do not interact with each other; there is no MM–MM energy.
@@ -173,7 +183,7 @@ The step is the L-BFGS direction from the last 12 gradient differences, scaled s
 
 The optimization ends when the gradient norm falls below `GNORM` (default 1 kcal/(mol Å); 1, 3 or 5 for solids with one, two or three translation vectors; a fifth of that with `PRECISE`), after `CYCLES` steps, when the time runs out, or after 30 consecutive energy rises of more than 1 kcal/mol (60 with `LET` or `PRECISE`, n with `LET(n)`), with the message `HEAT OF FORMATION IS ESSENTIALLY STATIONARY`. Once the gradient norm is below 10 × `GNORM`, every SCF is converged fully, and for `GNORM` below 0.6 MOZYME also tightens its SCF criterion below 2 × `GNORM`, so that the error of the gradient stays below `GNORM`. The result is the last geometry, not the lowest-energy one seen during the run.
 
-`TRUST` writes no restart file. When it stops at the cycle limit (`NUMBER OF CYCLES EXCEEDED.  NOW GOING TO FINAL`), MOPAC writes no ARC and no `PDBOUT` file either; the output ends with the last geometry as a complete MOPAC data set, after `CURRENT VALUE OF HEAT OF FORMATION`. To continue, copy that data set into a new input file (it already holds the keywords, which may be edited) and run it. `RESTART` turns `TRUST` off: the default optimizer then continues from its own restart file, which `TRUST` does not write. `TS`, `BFGS`, `DFP` and `FLEPO` take precedence over `TRUST`. It also works with the conventional SCF.
+When `TRUST` stops at the cycle limit (`NUMBER OF CYCLES EXCEEDED.  NOW GOING TO FINAL`) or at the time limit, it writes a restart file `<input>.res` (also every `DUMP` interval), as the default optimizer does; MOPAC writes no ARC and no `PDBOUT` file then. `RESTART` with `TRUST` continues from the stored geometry with an empty memory and goes on counting cycles; without `TRUST` the default optimizer starts there; `1SCF RESTART PDBOUT` writes that geometry as a PDB file. (Before commit `b46602aa`, `TRUST` wrote no restart file.) `TS`, `BFGS`, `DFP` and `FLEPO` take precedence over `TRUST`. It also works with the conventional SCF.
 
 ```
 PM7 MOZYME TRUST CYCLES=200 GEO_DAT="protein.pdb" PDBOUT

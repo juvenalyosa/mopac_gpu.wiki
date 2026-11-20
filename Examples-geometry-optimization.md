@@ -2,7 +2,7 @@ On the GPU each optimization cycle starts from the orbitals of the previous one,
 
 ## 20. Optimization with the trust-region optimizer: TRUST
 
-**New keyword.** The line searches of the default L-BFGS-B fail on the small noise of the MOZYME SCF. `TRUST` is a trust-region L-BFGS: the step radius is halved when a step went past the minimum along its direction, doubled when a limited step was still downhill, and no step is ever undone, so the localized orbitals of the last SCF stay valid for the next one. Give enough `CYCLES`: `TRUST` writes no restart file, and at the cycle limit no ARC or PDB file either (see example 23). Full description: [TRUST](New-keywords#trust).
+**New keyword.** The line searches of the default L-BFGS-B fail on the small noise of the MOZYME SCF. `TRUST` is a trust-region L-BFGS: the step radius is halved when a step went past the minimum along its direction, doubled when a limited step was still downhill, and no step is ever undone, so the localized orbitals of the last SCF stay valid for the next one. At the cycle limit it leaves a restart file (example 23). Full description: [TRUST](New-keywords#trust).
 
 Copy next to the input: [`tests/data/mozyme_gpu_reference/1UAO_opt.pdb`](https://github.com/juvenalyosa/mopac_gpu/blob/main/tests/data/mozyme_gpu_reference/1UAO_opt.pdb)
 
@@ -41,22 +41,22 @@ Chignolin, optimization with smooth H-bond terms
 
 ## 23. Continue an optimization that hit the cycle limit
 
-With the default optimizer (no `TRUST`), MOPAC leaves a restart file `<input>.res` when it stops at the cycle limit. Run the same input with `RESTART`; `CYCLES` then counts the further cycles (the GPU starts a fresh SCF, the geometry and Hessian come from the file).
+MOPAC leaves a restart file `<input>.res` when an optimization stops at the cycle limit (with `TRUST` since commit `b46602aa`). Run the same input with `RESTART`; `CYCLES` then counts the further cycles. The default optimizer takes the geometry and its Hessian information from the file; `TRUST` takes the geometry and starts with an empty memory. In both cases the GPU starts a fresh SCF.
 
 Copy next to the input: [`tests/data/mozyme_gpu_reference/1UAO_opt.pdb`](https://github.com/juvenalyosa/mopac_gpu/blob/main/tests/data/mozyme_gpu_reference/1UAO_opt.pdb)
 
 ```
-PM7 MOZYME CYCLES=200 RESTART GEO_DAT="1UAO_opt.pdb" PDBOUT
+PM7 MOZYME TRUST CYCLES=200 RESTART GEO_DAT="1UAO_opt.pdb" PDBOUT
 Chignolin, optimization continued
 ```
 
-`TRUST` writes no restart file (`RESTART` then stops with `RESTART file '<input>.res' does not exist.`), and at the cycle limit no ARC or PDB file either. The output of a `TRUST` run that stopped at the cycle limit ends with the last geometry as a complete MOPAC data set, after `CURRENT VALUE OF HEAT OF FORMATION`: copy it, from its keyword line to its last atom, into a new input file and run that.
+At the cycle limit MOPAC writes no ARC and no `PDBOUT` file; the output then ends with the last geometry as a complete MOPAC data set, after `CURRENT VALUE OF HEAT OF FORMATION`, which can also be copied into a new input.
 
-<sub>Checked: with the CPU build of release v1.2-gpu (commit `323b6076`): an optimization without `TRUST` stopped at `CYCLES=3` and continued with `RESTART` for 6 more cycles; a `TRUST` run stopped at `CYCLES=3` and continued from the data set copied from its output.</sub>
+<sub>Checked: with a CPU build that includes commit `b46602aa`: `TRUST` stopped at `CYCLES=3` and wrote the restart file; `TRUST` with `RESTART` ran cycles 4–6; then the default optimizer with `RESTART` ran cycles 7–8.</sub>
 
 ## 24. Write the final geometry as a PDB file
 
-After an optimization with the default optimizer, a `1SCF RESTART` job reads the last geometry from the restart file and writes it with `PDBOUT`.
+After an optimization that stopped at the cycle limit, a `1SCF RESTART` job reads the last geometry from the restart file and writes it with `PDBOUT`.
 
 Copy next to the input: [`tests/data/mozyme_gpu_reference/1UAO_opt.pdb`](https://github.com/juvenalyosa/mopac_gpu/blob/main/tests/data/mozyme_gpu_reference/1UAO_opt.pdb)
 
@@ -65,7 +65,7 @@ PM7 MOZYME 1SCF RESTART PDBOUT GEO_DAT="1UAO_opt.pdb"
 Final geometry of the optimization
 ```
 
-<sub>Checked: with the CPU build of release v1.2-gpu (commit `323b6076`), after the runs of example 23; it wrote `<input>.pdb`.</sub>
+<sub>Checked: with a CPU build that includes commit `b46602aa`, after the runs of example 23; it wrote `<input>.pdb` and `<input>.arc`.</sub>
 
 ## 25. Optimize part of a protein
 
