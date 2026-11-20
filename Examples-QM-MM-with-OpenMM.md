@@ -8,6 +8,10 @@ Defaults worth knowing:
 - `--tolerance` is MOPAC's relative SCF criterion (default 0.01). For NVE or anything that needs energy conservation use 0.001: at 0.01 the forces are not exact derivatives of the energy and the total energy falls (trypsin–BPTI: −4 to −8 kJ/mol/ps).
 - `--guess` (`previous`, `linear`, `aspc`) sets where each step's SCF starts; keep the default `previous` (the LMOs of the last step). The extrapolations halve the SCF iterations, but on the GPU they made the step slower and in NVE runs of trypsin–BPTI they heated the system in episodes (see the guide).
 
+<!-- figures -->
+<sub>Figures: calculations with the CPU build of v1.2.1-gpu, laptop (Intel Core i7-8850H), one core unless a caption says otherwise, or published numbers where the caption says so. Scripts: [`scripts/wiki_figures`](https://github.com/juvenalyosa/mopac_gpu/tree/main/scripts/wiki_figures).</sub>
+<!-- /figures -->
+
 ## 53. A side chain as the QM region
 
 `run_qmmm_md.py` adds hydrogens and a water box, equilibrates the MM system, cuts the QM region (here the side chain of residue 2, with a link atom on CA–CB) and runs NVT. This QM region is under 20 atoms, so MOPAC runs on the CPU; OpenMM still uses the GPU.
@@ -19,6 +23,15 @@ python3 scripts/qmmm/run_qmmm_md.py 1UAO_opt.pdb --libmopac build/libmopac.so \
 
 <sub>Checked: 10 steps plus 10 NVE steps with OpenMM 8.6.1 on its CPU platform (`--platform CPU --mm-equil-ps 0.2`) and the CPU library of release v1.2-gpu (commit `323b6076`); QM region 15 atoms + 1 link atom.</sub>
 
+<!-- fig 53 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex53-dark.png">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex53.png" alt="The QM region (thick, orange carbons), and the total energy of the NVE check: 200 NVT and 400 NVE steps with MOPAC and OpenMM on the CPU." width="760">
+</picture>
+
+<sub>The QM region (thick, orange carbons), and the total energy of the NVE check: 200 NVT and 400 NVE steps with MOPAC and OpenMM on the CPU.</sub>
+<!-- /fig 53 -->
+
 ## 54. A whole peptide as the QM region, with an NVE check
 
 Residues 1–10 of chignolin (138 QM atoms, about 12 100 atoms in all; on the GPU: 0.031 s per 0.5-fs step on an A100 at `--tolerance 0.01`, commit `e6fddf48`). `--nve 400` adds 400 NVE steps at the end and reports the energy change; `--tolerance 0.001` makes that check meaningful (see the defaults above).
@@ -28,6 +41,15 @@ python3 scripts/qmmm/run_qmmm_md.py 1UAO_opt.pdb --libmopac build/libmopac.so \
     --qm-residues 1,2,3,4,5,6,7,8,9,10 --padding 2.5 --ron 6 --roff 8 \
     --tolerance 0.001 --steps 400 --nve 400 --platform CUDA
 ```
+
+<!-- fig 54 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex54-dark.png">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex54.png" alt="Whole peptide as QM region: the NVE check after 100 NVT steps, at --tolerance 0.001, MOPAC and OpenMM on the CPU." width="760">
+</picture>
+
+<sub>Whole peptide as QM region: the NVE check after 100 NVT steps, at `--tolerance 0.001`, MOPAC and OpenMM on the CPU.</sub>
+<!-- /fig 54 -->
 
 ## 55. An enzyme active site with protonation states and distances
 
@@ -42,6 +64,15 @@ python3 scripts/qmmm/run_qmmm_md.py 2PTC.pdb --libmopac build/libmopac.so \
     --steps 2000 --nve 400 --platform CUDA
 ```
 
+<!-- fig 55 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex55-dark.png">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex55.png" alt="The QM region in trypsin–BPTI (PDB 2PTC), and three distances with and without the long-range QM–MM term: means of three 5-ps replicas each" width="760">
+</picture>
+
+<sub>The QM region in trypsin–BPTI (PDB 2PTC), and three distances with and without the long-range QM–MM term: means of three 5-ps replicas each; numbers published in [`docs/QMMM_OPENMM.md`](https://github.com/juvenalyosa/mopac_gpu/blob/main/docs/QMMM_OPENMM.md).</sub>
+<!-- /fig 55 -->
+
 ## 56. Long-range QM–MM electrostatics on or off
 
 By default the Mulliken charges of the QM atoms see all MM charges and their periodic images through PME. `--no-pme` keeps only the switched cut-off; `--cutoff-test` compares the forces on the QM atoms for several cut-offs on snapshots of the run.
@@ -53,6 +84,15 @@ python3 scripts/qmmm/run_qmmm_md.py 2PTC.pdb --libmopac build/libmopac.so --qm-r
 python3 scripts/qmmm/run_qmmm_md.py 2PTC.pdb --libmopac build/libmopac.so --qm-residues E:57:sc,E:102:sc,E:195:sc,I:15,I:16 \
     --cutoff-test 8,12,16,20,24 --snapshots 8
 ```
+
+<!-- fig 56 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex56-dark.png">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex56.png" alt="Forces on the QM atoms against the cut-off, without and with the long-range term (trypsin–BPTI, 8 snapshots, reference PME at 24 Å)" width="760">
+</picture>
+
+<sub>Forces on the QM atoms against the cut-off, without and with the long-range term (trypsin–BPTI, 8 snapshots, reference PME at 24 Å); numbers published in [`docs/QMMM_OPENMM.md`](https://github.com/juvenalyosa/mopac_gpu/blob/main/docs/QMMM_OPENMM.md).</sub>
+<!-- /fig 56 -->
 
 ## 57. QM/MM in your own OpenMM script
 
@@ -78,6 +118,15 @@ sim.step(1000)
 qmmm.close()
 ```
 
+<!-- fig 57 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex57-dark.png">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex57.png" alt="What add_qmmm does to an OpenMM system (scripts/qmmm/openmm_mopac.py)." width="760">
+</picture>
+
+<sub>What `add_qmmm` does to an OpenMM system (`scripts/qmmm/openmm_mopac.py`).</sub>
+<!-- /fig 57 -->
+
 ## 58. MM point charges from a file: MM_CHARGES
 
 **New keyword.** Without OpenMM, a single MOZYME job can be embedded in point charges: one charge per line (`x y z q`, Å and e) in the file named by `MM_CHARGES`. Only with `MOZYME`: without it the job stops with `MM_CHARGES AND NO MOZYME`. The output says how many charges were read (`QM/MM:        3 MM point charges, total charge      0.0000 from 'charges.txt'`); a header or comment line in the file ends the list. There is no cut-off and no periodic image, and COSMO does not screen the charges. Full description: [MM_CHARGES](New-keywords#mm_chargesfile).
@@ -97,3 +146,12 @@ Chignolin in point charges
 ```
 
 <sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20); 3 charges read, `MM_GRAD` lines for each.</sub>
+
+<!-- fig 58 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex58-dark.png">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex58.png" alt="QM/MM electrostatic energy of chignolin with one TIP3P water as point charges at increasing distance (one job per distance)." width="760">
+</picture>
+
+<sub>QM/MM electrostatic energy of chignolin with one TIP3P water as point charges at increasing distance (one job per distance).</sub>
+<!-- /fig 58 -->
