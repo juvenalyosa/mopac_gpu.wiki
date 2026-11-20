@@ -19,7 +19,7 @@ Tv     0.000000 0    10.862000 0     0.000000 0
 Tv     0.000000 0     0.000000 0    10.862000 0
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 39. Force the GPU for a small cell
 
@@ -49,7 +49,7 @@ Tv 7.38000 1 12.78253 1 0.0 1
 
 ## 41. A metal or small-gap solid: SMEAR
 
-**New keyword.** `SMEAR=kT` (eV; `SMEAR` alone means 0.1) uses Fermi–Dirac occupations (closed-shell RHF). The reported heat is the Mermin free energy E − TS; the output also prints the energy extrapolated to kT → 0.
+**New keyword.** `SMEAR=kT` (eV; `SMEAR` alone means 0.1) uses Fermi–Dirac occupations (closed-shell RHF, conventional SCF; MOZYME ignores it). The reported heat is the Mermin free energy E − TS; at the end the output gives the Fermi level, −TS, and the term to add to the heat for an estimate of the energy at kT → 0 (`E(kT -> 0) ~ E - TS/2: FREE ENERGY + ...`). Full description: [SMEAR](New-keywords#smear-smearnnn).
 
 Geometry from [`tests/data/materials/small/graphene.mop`](https://github.com/juvenalyosa/mopac_gpu/blob/main/tests/data/materials/small/graphene.mop) (its atom and `Tv` lines follow the two header lines)
 
@@ -65,7 +65,7 @@ Tv 14.76000 1 0.00000 1 0.0 1
 Tv 7.38000 1 12.78253 1 0.0 1
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 42. Accurate gradients of a solid: PRECISE
 
@@ -86,7 +86,7 @@ Tv     0.000000 0     7.134000 0     0.000000 0
 Tv     0.000000 0     0.000000 0     7.134000 0
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 43. Relax the atoms in a fixed cell
 
@@ -107,7 +107,7 @@ Tv     0.000000 0     9.188000 0     0.000000 0
 Tv     0.000000 0     0.000000 0     8.877000 0
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=2`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=2`.</sub>
 
 ## 44. Γ-point vibrations of a crystal
 
@@ -147,11 +147,11 @@ Tv     0.000000 0     7.134000 0     0.000000 0
 Tv     0.000000 0     0.000000 0     7.134000 0
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=3`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=3`.</sub>
 
 ## 46. The SCF of MOPAC 23.1.2 for solids: SHIFT=80
 
-This fork shifts the virtual levels of solids by 20 eV with damped first iterations (fewer iterations for most cells). `SHIFT=80` restores the 80-eV shift of MOPAC 23.1.2 and turns the damping off.
+This fork shifts the virtual levels of solids by 20 eV with damped first iterations (fewer iterations for most cells). `SHIFT=80` restores the 80-eV shift of MOPAC 23.1.2 and turns the damping off; Pulay's converger still starts if the SCF takes 50 iterations. See [SHIFT in solids](New-keywords#shiftnnn-in-solids).
 
 Geometry from [`tests/data/materials/small/silicon.mop`](https://github.com/juvenalyosa/mopac_gpu/blob/main/tests/data/materials/small/silicon.mop) (its atom and `Tv` lines follow the two header lines)
 
@@ -168,7 +168,7 @@ Tv     0.000000 0    10.862000 0     0.000000 0
 Tv     0.000000 0     0.000000 0    10.862000 0
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 47. A molecular crystal with MOZYME
 
@@ -189,7 +189,7 @@ Tv     0.000000 0    11.130000 0     0.000000 0
 Tv     0.000000 0     0.000000 0    14.052000 0
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 48. Turn the pseudo-diagonalization off
 

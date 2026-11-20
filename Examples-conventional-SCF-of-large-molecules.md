@@ -2,7 +2,7 @@ Without `MOZYME`, molecules of 300 orbitals or more build their Fock matrix on t
 
 ## 49. A large molecule without MOZYME
 
-Molecules of 300 orbitals or more build their Fock matrix on the GPU; the diagonalization uses cuSOLVER from 400 basis functions. Geometry: the hydrogen-terminated graphene flake C₁₉₂H₃₈ of the repository. `PULAY` (standard MOPAC) is needed here: without it this SCF did not converge in 30 minutes, with it the CPU takes 12 s.
+Molecules of 300 orbitals or more build their Fock matrix on the GPU; the diagonalization uses cuSOLVER from 400 basis functions. Geometry: the hydrogen-terminated graphene flake C₁₉₂H₃₈ of the repository. `PULAY` (standard MOPAC) is needed here. Without it, on the CPU of a laptop, the SCF converged only after MOPAC had forced all its convergers on, after 49 minutes, and in a state 8.4 kcal/mol higher (2501.34 against 2492.93 kcal/mol); with it, the same job with the gradient took 49 s.
 
 Geometry from [`benchmarks/publication_inputs/mop/material_graphene_nanoflake_c192h38.mop`](https://github.com/juvenalyosa/mopac_gpu/blob/main/benchmarks/publication_inputs/mop/material_graphene_nanoflake_c192h38.mop) (its atom and `Tv` lines follow the two header lines)
 
@@ -16,7 +16,7 @@ C    -17.216585    -5.680000     0.000000
 ... (230 atoms in all)
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 50. An open-shell molecule: UHF
 
@@ -29,7 +29,7 @@ PM7 UHF 1SCF GRADIENTS CHARGE=1 DOUBLET GEO_DAT="1UAO_opt.pdb"
 Chignolin cation, UHF
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 51. Half-electron C.I. with analytic gradient
 
@@ -44,7 +44,7 @@ Chignolin cation, half-electron
 
 `GEO-OK` is required: MOPAC refuses an RHF radical without it.
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 52. Bond orders and valences: BONDS
 
@@ -62,4 +62,4 @@ C    -17.216585    -5.680000     0.000000
 ... (230 atoms in all)
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>

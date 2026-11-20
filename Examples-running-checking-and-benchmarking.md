@@ -28,7 +28,7 @@ Twenty checks of the QM–MM PME against a direct Ewald sum (Madelung constant, 
 python3 tests/check_qmmm_pme_ewald.py --gpu
 ```
 
-<sub>Checked: without `--gpu`: all checks passed.</sub>
+<sub>Checked: without `--gpu`, all 11 checks passed on the main branch after commit `ef0e500d`, which fixed the test itself; in release v1.2-gpu the test stops with an `AttributeError` before its third check.</sub>
 
 ## 62. Where did the time go: TIMES and MOPAC_GPU_PROFILE
 
@@ -45,7 +45,7 @@ Chignolin, stage times
 MOPAC_GPU_PROFILE=1 mopac job.mop
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 63. Show which GPU is used
 

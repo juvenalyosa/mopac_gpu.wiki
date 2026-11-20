@@ -1,35 +1,43 @@
-MOPAC computes the QM region in the field of the MM charges; OpenMM does everything else (force field, water, constraints, integrator, thermostat, reporters). Requirements: OpenMM ≥ 8.4, NumPy, SciPy, optionally CuPy, and `build/libmopac.so` from the GPU build. Units in `run_qmmm_md.py`: `--padding` in nm, `--ron`/`--roff` in Å, `--dt` in fs. Details: [`docs/QMMM_OPENMM.md`](https://github.com/juvenalyosa/mopac_gpu/blob/main/docs/QMMM_OPENMM.md).
+MOPAC computes the QM region (PM7, MOZYME, with `HB-SMOOTH`) in the field of the MM charges; OpenMM does everything else (force field, water, constraints, integrator, thermostat, reporters). Requirements: OpenMM ≥ 8.4, NumPy, SciPy, optionally CuPy, and `build/libmopac.so` from the GPU build. Units in `run_qmmm_md.py`: `--padding` in nm, `--ron`/`--roff` in Å, `--dt` in fs. Details: [`docs/QMMM_OPENMM.md`](https://github.com/juvenalyosa/mopac_gpu/blob/main/docs/QMMM_OPENMM.md).
+
+Defaults worth knowing:
+
+- QM regions of up to 20 atoms (link atoms included) run MOPAC on the CPU, larger ones on the GPU; `MOPAC_FORCEGPU=1` sends small regions to the GPU too. For 10 QM atoms the CPU was faster (0.022 against 0.033 s per step on an A100 machine).
+- All bonds inside the QM region are free: the force field's constraints between QM atoms are removed. Keep the default time step of 0.5 fs. `--qm-constraints` keeps the X–H constraints inside the QM region, as Amber's `qmshake=1` does; `--qm-free E:57:HD1` leaves chosen atoms free all the same.
+- On the CUDA platform OpenMM runs in mixed precision (`--precision`); its default single precision made the energy drift by itself (+11 kJ/mol/ps for trypsin–BPTI with MM only).
+- `--tolerance` is MOPAC's relative SCF criterion (default 0.01). For NVE or anything that needs energy conservation use 0.001: at 0.01 the forces are not exact derivatives of the energy and the total energy falls (trypsin–BPTI: −4 to −8 kJ/mol/ps).
+- `--guess` (`previous`, `linear`, `aspc`) sets where each step's SCF starts; keep the default `previous` (the LMOs of the last step). The extrapolations halve the SCF iterations, but on the GPU they made the step slower and in NVE runs of trypsin–BPTI they heated the system in episodes (see the guide).
 
 ## 53. A side chain as the QM region
 
-`run_qmmm_md.py` adds hydrogens and a water box, equilibrates the MM system, cuts the QM region (here the side chain of residue 2, with a link atom on CA–CB) and runs NVT. QM regions of up to 100 atoms run MOPAC on the CPU; OpenMM still uses the GPU.
+`run_qmmm_md.py` adds hydrogens and a water box, equilibrates the MM system, cuts the QM region (here the side chain of residue 2, with a link atom on CA–CB) and runs NVT. This QM region is under 20 atoms, so MOPAC runs on the CPU; OpenMM still uses the GPU.
 
 ```bash
 python3 scripts/qmmm/run_qmmm_md.py 1UAO_opt.pdb --libmopac build/libmopac.so \
     --qm-residues 2 --qm-sidechain --steps 1000 --dt 0.5 --platform CUDA
 ```
 
-<sub>Checked: 10 steps plus 10 NVE steps with OpenMM 8.6.1 on its CPU platform (`--platform CPU --mm-equil-ps 0.2`) and the CPU library.</sub>
+<sub>Checked: 10 steps plus 10 NVE steps with OpenMM 8.6.1 on its CPU platform (`--platform CPU --mm-equil-ps 0.2`) and the CPU library of release v1.2-gpu (commit `323b6076`); QM region 15 atoms + 1 link atom.</sub>
 
 ## 54. A whole peptide as the QM region, with an NVE check
 
-Residues 1–10 of chignolin (138 QM atoms, on the GPU: 0.19 s per step on an A100). `--nve 400` adds 400 NVE steps at the end and reports the energy change.
+Residues 1–10 of chignolin (138 QM atoms, about 12 100 atoms in all; on the GPU: 0.031 s per 0.5-fs step on an A100 at `--tolerance 0.01`, commit `e6fddf48`). `--nve 400` adds 400 NVE steps at the end and reports the energy change; `--tolerance 0.001` makes that check meaningful (see the defaults above).
 
 ```bash
 python3 scripts/qmmm/run_qmmm_md.py 1UAO_opt.pdb --libmopac build/libmopac.so \
     --qm-residues 1,2,3,4,5,6,7,8,9,10 --padding 2.5 --ron 6 --roff 8 \
-    --steps 400 --nve 400 --platform CUDA
+    --tolerance 0.001 --steps 400 --nve 400 --platform CUDA
 ```
 
 ## 55. An enzyme active site with protonation states and distances
 
-Trypsin–BPTI (PDB 2PTC): the side chains of the catalytic triad (`E:57:sc` = chain E, residue 57, side chain) and two residues of the inhibitor as QM region, His57 as HID, and three distances followed during the run.
+Trypsin–BPTI (PDB 2PTC): the side chains of the catalytic triad (`E:57:sc` = chain E, residue 57, side chain) and two residues of the inhibitor as QM region (54 atoms + 5 link atoms, about 46 900 atoms in all), His57 as HID, and three distances followed during the run. On an A100 a 0.5-fs step took 0.021 s at `--tolerance 0.01` and 0.027 s at 0.001 (commit `e6fddf48`): 1 ns in about 15 hours at 0.001.
 
 ```bash
 wget https://files.rcsb.org/download/2PTC.pdb
 python3 scripts/qmmm/run_qmmm_md.py 2PTC.pdb --libmopac build/libmopac.so \
     --qm-residues E:57:sc,E:102:sc,E:195:sc,I:15,I:16 --variants E:57=HID \
-    --padding 1.0 --ron 10 --roff 12 \
+    --padding 1.0 --ron 10 --roff 12 --tolerance 0.001 \
     --distances E:195:OG-I:15:C,E:57:NE2-E:195:OG,E:57:HD1-E:102:OD2 \
     --steps 2000 --nve 400 --platform CUDA
 ```
@@ -72,7 +80,7 @@ qmmm.close()
 
 ## 58. MM point charges from a file: MM_CHARGES
 
-**New keyword.** Without OpenMM, a single MOPAC job can be embedded in point charges: one charge per line (`x y z q`, Å and e) in the file named by `MM_CHARGES`.
+**New keyword.** Without OpenMM, a single MOZYME job can be embedded in point charges: one charge per line (`x y z q`, Å and e) in the file named by `MM_CHARGES`. Only with `MOZYME`: without it the keyword is accepted but the charges are not used. The output says how many charges were read (`QM/MM:        3 MM point charges, total charge      0.0000 from 'charges.txt'`); a header or comment line in the file ends the list. There is no cut-off and no periodic image, and COSMO does not screen the charges. Full description: [MM_CHARGES](New-keywords#mm_chargesfile).
 
 Copy next to the input: [`tests/data/mozyme_gpu_reference/1UAO_opt.pdb`](https://github.com/juvenalyosa/mopac_gpu/blob/main/tests/data/mozyme_gpu_reference/1UAO_opt.pdb)
 
@@ -88,4 +96,4 @@ Chignolin in point charges
   20.6 -0.8  0.0   0.417
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20); 3 charges read, `MM_GRAD` lines for each.</sub>

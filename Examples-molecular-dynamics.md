@@ -13,11 +13,11 @@ PM7 MOZYME DRC TEMPERATURE=300 T-PRIORITY=0.5 CYCLES=200 GEO_DAT="1UAO_opt.pdb"
 Chignolin, NVE at 300 K
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=4`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=4`.</sub>
 
 ## 27. NVT dynamics: BUSSI thermostat
 
-**New keyword.** `BUSSI=100` keeps the temperature at 300 K with the stochastic velocity-rescaling thermostat of Bussi, Donadio and Parrinello (canonical ensemble), coupling time 100 fs. Every 50 steps the output prints the instantaneous and mean temperature and the energy exchanged with the bath.
+**New keyword.** `BUSSI=100` keeps the temperature at 300 K with the stochastic velocity-rescaling thermostat of Bussi, Donadio and Parrinello (canonical ensemble), coupling time 100 fs. Every 50 integration steps the output prints the instantaneous and mean temperature and the energy exchanged with the bath (`ENERGY TO BATH`; positive: taken out of the system, negative: put in). Full description: [BUSSI](New-keywords#bussi-bussinnn).
 
 Copy next to the input: [`tests/data/mozyme_gpu_reference/1UAO_opt.pdb`](https://github.com/juvenalyosa/mopac_gpu/blob/main/tests/data/mozyme_gpu_reference/1UAO_opt.pdb)
 
@@ -26,7 +26,7 @@ PM7 MOZYME DRC TEMPERATURE=300 BUSSI=100 T-PRIORITY=0.5 CYCLES=200 GEO_DAT="1UAO
 Chignolin, NVT 300 K
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=4`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=4`.</sub>
 
 ## 28. Equilibrate with a tight coupling first
 
@@ -39,7 +39,7 @@ PM7 MOZYME DRC TEMPERATURE=300 BUSSI=10 T-PRIORITY=0.5 CYCLES=100 GEO_DAT="1UAO_
 Chignolin, NVT equilibration
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=4`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=4`.</sub>
 
 ## 29. Reproducible velocities: SEED
 
@@ -52,7 +52,7 @@ PM7 MOZYME DRC TEMPERATURE=300 BUSSI=100 SEED=42 T-PRIORITY=0.5 CYCLES=200 GEO_D
 Chignolin, NVT, seed 42
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=4`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=4`.</sub>
 
 ## 30. Independent replicas
 
@@ -67,7 +67,7 @@ Replica 1
 
 Replicas 2 and 3: the same with `SEED=2` and `SEED=3`.
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=4`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=4`.</sub>
 
 ## 31. Dynamics in implicit water
 
@@ -80,7 +80,7 @@ PM7 MOZYME EPS=78.4 SWIG HB-SMOOTH DRC TEMPERATURE=310 BUSSI=100 SEED=7 T-PRIORI
 Chignolin in water at 310 K
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=3`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=3`.</sub>
 
 ## 32. Heating in stages
 
@@ -95,7 +95,7 @@ Heating, 100 K
 
 Then `TEMPERATURE=200` and `TEMPERATURE=300`, each with `GEO_DAT` pointing at the last frame of the stage before.
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=4`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=4`.</sub>
 
 ## 33. Classic DRC with a kinetic energy
 
@@ -108,7 +108,7 @@ PM7 MOZYME DRC KINETIC=20 T-PRIORITY=0.5 CYCLES=40 GEO_DAT="1UAO_opt.pdb"
 Chignolin, classic DRC
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=4`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=4`.</sub>
 
 ## 34. Dynamics of a larger protein
 
@@ -121,4 +121,4 @@ PM7 MOZYME DRC TEMPERATURE=300 SEED=11 T-PRIORITY=0.5 CYCLES=200 GEO_DAT="1CRN_o
 Crambin, NVE 300 K
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=2`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=2`.</sub>

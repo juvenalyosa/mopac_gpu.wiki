@@ -5,13 +5,14 @@ OpenMM on NVIDIA GPUs. Inputs do not change: a MOZYME job uses the GPU by itself
 of the same program.
 
 This wiki is a collection of 64 worked examples, most of them with the keywords that this version adds
-(`TEMPERATURE=`, `BUSSI=`, `SEED=`, `TRUST`, `SWIG`, `HB-SMOOTH`, `SMEAR`, `MM_CHARGES=`). Inputs marked
-*Checked* were run with the CPU build of the main branch before they were published; the GPU gives the same results to the
-precision of the SCF criterion, faster.
+(`TEMPERATURE=`, `BUSSI=`, `SEED=`, `TRUST`, `SWIG`, `HB-SMOOTH`, `SMEAR`, `MM_CHARGES=`), and a reference of those
+keywords in the manner of the MOPAC manual. Inputs marked *Checked* were run again with the CPU build of release
+v1.2-gpu (commit `323b6076`) on 2026-11-20, most of them shortened as the note says; the GPU gives the same results to
+the precision of the SCF criterion, faster.
 
 - New here: [Installation](Installation), then [getting started](Examples-getting-started).
 - [Running on the GPU](Running-on-the-GPU): what runs where, environment variables, what the output says.
-- [New keywords](New-keywords): reference of everything that is not in the MOPAC manual.
+- [New keywords](New-keywords): every keyword that is not in the MOPAC manual, described as the manual does, and the existing keywords whose behaviour changed.
 - [Troubleshooting](Troubleshooting).
 - Performance, accuracy and limits: the [README](https://github.com/juvenalyosa/mopac_gpu#readme).
 - Try it without a GPU of your own: [Google Colab notebook](https://colab.research.google.com/github/juvenalyosa/mopac_gpu/blob/main/colab/mozyme_md_colab.ipynb).

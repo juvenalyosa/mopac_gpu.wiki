@@ -11,7 +11,7 @@ PM7 ADD-H PDBOUT NEWPDB 0SCF GEO-OK GEO_DAT="protein_crambin_1crn.pdb"
 Add hydrogens to crambin
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 11. Add hydrogens with charged groups (pH ≈ 7)
 
@@ -24,7 +24,7 @@ PM7 ADD-H SITE=(IONIZE) PDBOUT NEWPDB 0SCF GEO-OK GEO_DAT="protein_crambin_1crn.
 Add hydrogens to crambin, pH 7
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 12. The input chemistry check stops a broken structure
 
@@ -37,7 +37,7 @@ PM7 ADD-H PDBOUT NEWPDB 0SCF GEO-OK GEO_DAT="protein_1g6x.pdb"
 BPTI 1G6X with its sulfates
 ```
 
-<sub>Checked: the CPU build of the main branch stops this job with the chemistry-check report.</sub>
+<sub>Checked: the CPU build of release v1.2-gpu (commit `323b6076`) stops this job with the chemistry-check report.</sub>
 
 ## 13. Run anyway with LET
 
@@ -50,7 +50,7 @@ PM7 ADD-H PDBOUT NEWPDB 0SCF GEO-OK LET GEO_DAT="protein_1g6x.pdb"
 BPTI 1G6X, check overridden
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 14. Prepare, optimize and run dynamics from a PDB file (Python)
 

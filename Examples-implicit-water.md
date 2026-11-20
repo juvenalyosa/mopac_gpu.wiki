@@ -11,7 +11,7 @@ PM7 MOZYME 1SCF EPS=78.4 GEO_DAT="1UAO_opt.pdb"
 Chignolin in water
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 16. Smooth COSMO surface: SWIG
 
@@ -24,7 +24,7 @@ PM7 MOZYME 1SCF GRADIENTS EPS=78.4 SWIG GEO_DAT="1UAO_opt.pdb"
 Chignolin in water, smooth surface
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 17. Optimization in water
 
@@ -37,7 +37,7 @@ PM7 MOZYME EPS=78.4 SWIG TRUST CYCLES=100 GEO_DAT="1UAO_opt.pdb" PDBOUT
 Chignolin optimized in water
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=3`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=3`.</sub>
 
 ## 18. Optimization in water with PM6-D3H4
 
@@ -50,7 +50,7 @@ PM6-D3H4 MOZYME EPS=78.4 SWIG TRUST CYCLES=300 GEO_DAT="1UAO_opt.pdb" PDBOUT
 Chignolin, PM6-D3H4 in water
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026), shortened to `CYCLES=3`.</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20), shortened to `CYCLES=3`.</sub>
 
 ## 19. DNA in water
 
@@ -63,4 +63,4 @@ PM7 MOZYME 1SCF EPS=78.4 GEO_DAT="dna_dodecamer_1bna_hydrogenated.pdb"
 DNA dodecamer in water
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>

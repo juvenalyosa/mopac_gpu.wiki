@@ -1,6 +1,6 @@
 Single points of proteins and DNA with MOZYME. Every input has three header lines: keywords, a title and a comment (may be empty). `GEO_DAT` reads the geometry from a PDB file next to the input. Run with `mopac job.mop`; the output is `job.out`.
 
-To see whether the SCF ran on the GPU, look for `[MOZYME GPU SCF] status=success` in the output (`status=fallback_cpu` means the CPU code finished it, with a correct result at CPU speed).
+To see whether the SCF ran on the GPU, run with `MOPAC_GPU_DEBUG=1 mopac job.mop` and look for `[MOZYME GPU SCF] status=success` in the output. Without that variable a GPU run writes no trace lines, except `status=fallback_cpu`, which means that the CPU code finished the SCF, with a correct result at CPU speed. Jobs of 100 atoms or fewer run on the CPU (see [Running on the GPU](Running-on-the-GPU)).
 
 ## 1. Single-point energy of a protein
 
@@ -13,7 +13,7 @@ PM7 MOZYME 1SCF GEO_DAT="1UAO_opt.pdb"
 Chignolin, single point
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 2. The same job on the CPU, for comparison
 
@@ -26,7 +26,7 @@ PM7 MOZYME 1SCF NOGPU GEO_DAT="1UAO_opt.pdb"
 Chignolin, single point on the CPU
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 3. Energy and gradient
 
@@ -39,7 +39,7 @@ PM7 MOZYME 1SCF GRADIENTS GEO_DAT="1UAO_opt.pdb"
 Chignolin, energy and gradient
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 4. A tight SCF criterion
 
@@ -52,7 +52,7 @@ PM7 MOZYME 1SCF GRADIENTS SCFCRT=1.D-6 THRESH=1.D-15 GEO_DAT="1UAO_opt.pdb"
 Chignolin, tight SCF
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 5. A larger protein
 
@@ -65,7 +65,7 @@ PM7 MOZYME 1SCF GEO_DAT="protein_crambin_1crn_hydrogenated.pdb"
 Crambin, single point
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 6. DNA
 
@@ -78,7 +78,7 @@ PM7 MOZYME 1SCF GEO_DAT="dna_dodecamer_1bna_hydrogenated.pdb"
 DNA dodecamer 1BNA, single point
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 7. Another semiempirical method
 
@@ -91,7 +91,7 @@ PM6-D3H4 MOZYME 1SCF GEO_DAT="1UAO_opt.pdb"
 Chignolin, PM6-D3H4
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 8. AM1 for a quick look
 
@@ -104,7 +104,7 @@ AM1 MOZYME 1SCF GEO_DAT="1UAO_opt.pdb"
 Chignolin, AM1
 ```
 
-<sub>Checked: runs with the CPU build of the main branch (November 2026).</sub>
+<sub>Checked: runs with the CPU build of release v1.2-gpu (commit `323b6076`, 2026-11-20).</sub>
 
 ## 9. Water: a large cluster from a script
 
