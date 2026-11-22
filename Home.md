@@ -4,7 +4,7 @@
 OpenMM on NVIDIA GPUs. Inputs do not change: a MOZYME job uses the GPU by itself, and `NOGPU` gives the CPU code path
 of the same program.
 
-This wiki is a collection of 64 worked examples, most of them with the keywords that this version adds
+This wiki is a collection of 65 worked examples, most of them with the keywords that this version adds
 (`TEMPERATURE=`, `BUSSI=`, `SEED=`, `TRUST`, `SWIG`, `HB-SMOOTH`, `SMEAR`, `MM_CHARGES=`), and a reference of those
 keywords in the manner of the MOPAC manual. Inputs marked *Checked* were run again with the CPU build of release
 v1.2-gpu (commit `323b6076`) on 2026-11-20, most of them shortened as the note says; the GPU gives the same results to
@@ -103,13 +103,14 @@ the precision of the SCF criterion, faster.
 56. Long-range QM–MM electrostatics on or off
 57. QM/MM in your own OpenMM script
 58. MM point charges from a file: MM_CHARGES
+59. An enzyme reaction: attack of Ser195 on the substrate in trypsin
 
 **[Running, checking and benchmarking](Examples-running-checking-and-benchmarking)**
 
-59. Check the installation
-60. Check the solids path
-61. Check the QM/MM long-range electrostatics
-62. Where did the time go: TIMES and MOPAC_GPU_PROFILE
-63. Show which GPU is used
-64. Run the benchmark suite
+60. Check the installation
+61. Check the solids path
+62. Check the QM/MM long-range electrostatics
+63. Where did the time go: TIMES and MOPAC_GPU_PROFILE
+64. Show which GPU is used
+65. Run the benchmark suite
 

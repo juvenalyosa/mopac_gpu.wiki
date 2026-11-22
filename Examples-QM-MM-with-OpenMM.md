@@ -155,3 +155,47 @@ Chignolin in point charges
 
 <sub>QM/MM electrostatic energy of chignolin with one TIP3P water as point charges at increasing distance (one job per distance).</sub>
 <!-- /fig 58 -->
+
+## 59. An enzyme reaction: attack of Ser195 on the substrate in trypsin
+
+The first step of peptide hydrolysis by a serine protease: the OG oxygen of Ser195 adds to the carbonyl carbon of the scissile bond while His57, hydrogen-bonded to Asp102, takes the Ser195 proton. In trypsin–BPTI (PDB 2PTC) the Lys15–Ala16 bond of BPTI sits in the active site the way a substrate's would. `scripts/qmmm/qmmm_scan.py` maps the potential energy by adiabatic mapping: it prepares the system as `run_qmmm_md.py` does (example 55), minimizes it with QM/MM (the reactant), then holds two coordinates with harmonic restraints (`--k`, 2000 kJ/mol/Å²) at the points of a grid and minimizes at each point, starting from the point before:
+
+- `--scan E:195:OG-I:15:C`: the OG···C distance, from its value in the reactant to `--to` in steps of `--step`;
+- `--scan2 E:195:OG-E:195:HG-E:57:NE2`: the proton coordinate d(OG–HG) − d(HG–NE2), about −1.1 Å with the proton on Ser195 and +1 Å with it on His57, from `--from2` to `--to2`.
+
+```bash
+wget https://files.rcsb.org/download/2PTC.pdb
+python3 scripts/qmmm/qmmm_scan.py 2PTC.pdb --libmopac build/libmopac.so \
+    --qm-residues E:57:sc,E:102:sc,E:195:sc,I:15,I:16 --variants E:57=HID \
+    --scan E:195:OG-I:15:C --to 1.45 --step 0.1 \
+    --scan2 E:195:OG-E:195:HG-E:57:NE2 --from2 -1.1 --to2 1.1 --step2 0.2 --back \
+    --watch E:195:OG-E:195:HG,E:195:HG-E:57:NE2,I:15:C-I:15:O,I:15:C-I:16:N,E:57:HD1-E:102:OD2 \
+    --tolerance 0.001 --min-iter 300 --min-iter-start 2000 --mm-equil-ps 50 --seed 1 --platform CUDA
+```
+
+Only the residues within 10 Å of the QM region (`--free-radius`) move freely; the others are held by harmonic restraints at the structure of an MM minimization of the whole system. The grid is run row by row, in alternating directions; `--back` then returns to the reactant along the last row and the first column, so that the energies there and back at the same targets show how much the map depends on the path. `scan.csv` has one row per point (targets and values reached, the energy without the restraints, the QM heat, the distances of `--watch`) and `scan_frames.pdb` the residues within 5 Å of the QM region at each point. The [Colab notebook](https://colab.research.google.com/github/juvenalyosa/mopac_gpu/blob/main/colab/enzyme_scan_colab.ipynb) runs the command for three seeds, each with its own MM equilibration, and draws the maps: on an NVIDIA L4 one replica (14 × 12 grid points and 13 on the way back) took about 11 minutes, 3.1 s per point.
+
+What the three replicas give, with energies relative to each minimized reactant:
+
+- Restraining the OG···C distance alone is not enough: in a one-coordinate scan the proton stayed on Ser195 (HG···NE2 2.1–2.2 Å) down to OG···C 1.62 Å.
+- Moving the proton to His57 without the attack (first row, proton coordinate ≈ +0.44 Å) costs 29–30 kcal/mol; bringing OG to 1.53–1.59 Å of the carbon with the proton held on Ser195 (first column) costs 16–20 kcal/mol.
+- B, the lowest point of the last row with the proton on His57 (OG···C 1.46–1.52 Å), is 22.4, 23.6 and 21.8 kcal/mol above the reactant. The lowest path to it through the grid points stays near the reactant's energy down to OG···C ≈ 2.2 Å and then shortens OG···C while the proton moves; its highest point is 22.4, 24.8 and 23.2 kcal/mol. In B the carbonyl C–O of Lys15 is 1.28 Å (1.23 Å in the reactant) and the scissile C–N bond 1.46–1.47 Å (1.37 Å): a tetrahedral adduct. His57 HD1···Asp102 OD2 is 1.73–1.77 Å (1.93–2.12 Å in the reactant).
+- B is within 1.3 kcal/mol of its neighbours on the grid and at most 1.4 kcal/mol below the highest point of the path. Going there and back changes the energy at the same targets by −2.3 to +2.8 kcal/mol, and the lowest points of the reactant region (OG···C 2.3–2.4 Å) are 1.8–2.7 kcal/mol below the minimized reactant. The map therefore cannot tell whether the tetrahedral adduct is a minimum of this energy surface.
+
+Limits of such a map:
+
+- Each energy belongs to one minimized structure on one path: no sampling, no entropy, no zero-point energy. The highest point of the path is not a free-energy barrier and cannot be compared directly with a measured rate.
+- PM7 for a 54-atom QM region; the map has not been compared with a higher-level method.
+- The restraints do not reach their targets exactly (the map is drawn against the values reached), and the grid steps of 0.1 and 0.2 Å place the highest point of a path only to within a step.
+- BPTI is an inhibitor, not a substrate; its Lys15–Ala16 bond is used here because it sits in the active site the way a substrate's would.
+
+<sub>Run: the notebook on Colab with an NVIDIA L4 (commit `e799de85`, 2026-11-22), seeds 1–3. The one-coordinate scan: CPU build of v1.2.1-gpu with OpenMM on OpenCL, an earlier version of the script.</sub>
+
+<!-- fig 59 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex59-dark.png">
+  <img src="https://raw.githubusercontent.com/wiki/juvenalyosa/mopac_gpu/images/ex59.png" alt="Trypsin–BPTI: PM7 QM/MM map of the attack of Ser195 on Lys15 of BPTI, replica 1 of 3, run by the notebook on a Colab L4 GPU (commit e799de85)" width="760">
+</picture>
+
+<sub>Trypsin–BPTI: PM7 QM/MM map of the attack of Ser195 on Lys15 of BPTI, replica 1 of 3, run by the notebook on a Colab L4 GPU (commit `e799de85`). A: the minimized reactant; B: the lowest point of the last row with the proton (green) on His57, Ser195 OG bonded to the carbonyl carbon. Map: energy of the minimized structures against the coordinates reached, contours every 4 kcal/mol, and the lowest path through the grid points (orange). Right: the energy along that path in the three replicas; its highest point is 22.4, 24.8 and 23.2 kcal/mol. Potential energies of single minimized structures, not free energies.</sub>
+<!-- /fig 59 -->
