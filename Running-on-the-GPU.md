@@ -26,6 +26,7 @@ optimization, a dynamics run or a frequency calculation.
 | `MOPAC_GPU_PROFILE=1` | Device timings of the stages |
 | `MOPAC_GPU_GRAD_CHECK=1`, `MOPAC_GPU_HCORE_CHECK=1`, `MOPAC_GPU_DISP_CHECK=1` | Evaluate the GPU and the CPU version of a stage and print the difference (slow; for testing) |
 | `MOPAC_DETERMINISTIC=1` | cuBLAS without atomics |
+| `MOPAC_HB_SMOOTH_BONDS=0` | With `HB-SMOOTH`: smooth only the angular terms of the PM7 / PM6-DH+ H-bond correction, not the bonds of the H-bond and dispersion corrections (those run on the CPU; the angular terms alone also run on the GPU) |
 | `CUDA_VISIBLE_DEVICES=1` | Pick the GPU (standard CUDA) |
 
 QM/MM has its own switches (where each step's SCF starts, which parts run on the GPU); they are listed in [`docs/QMMM_OPENMM.md`](https://github.com/juvenalyosa/mopac_gpu/blob/main/docs/QMMM_OPENMM.md) (Details and limits, Speed).
